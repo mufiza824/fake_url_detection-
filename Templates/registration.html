@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fake URL Detection - Registration</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/static/js/gtranslate.js" defer></script>
+    <script src="/static/js/registration.js" defer></script>
+
+    <link rel="stylesheet" href="/static/Style/registration.css">
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h1 data-i18n="register_heading">Create Account</h1>
+
+    <p class="subtitle" data-i18n="register_subtitle">
+        Register for Fake URL Detection
+    </p>
+
+    <form id="registerForm" method="POST" action="/register">
+
+        <!-- USERNAME -->
+        <div class="form-group">
+
+            <label data-i18n="username_label">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                data-i18n-placeholder="username_placeholder"
+                required
+            >
+
+            <div class="form-text" data-i18n="username_help">
+                Username must contain only letters and spaces.
+            </div>
+
+        </div>
+
+        <!-- MOBILE -->
+        <div class="form-group">
+
+            <label data-i18n="mobile_label">Mobile</label>
+
+            <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                placeholder="Enter your 10 digit mobile number"
+                data-i18n-placeholder="mobile_placeholder"
+                maxlength="10"
+                inputmode="numeric"
+                onkeydown="if (!/[0-9]/.test(event.key) && !['Backspace','Delete','ArrowLeft','ArrowRight','Tab'].includes(event.key)) event.preventDefault()"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                required
+            >
+
+            <div class="form-text" data-i18n="mobile_help">
+                Mobile number must contain exactly 10 digits.
+            </div>
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+
+            <label data-i18n="email_label">Email</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                data-i18n-placeholder="email_placeholder"
+                required
+            >
+
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+
+            <label data-i18n="password_label">Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    data-i18n-placeholder="password_placeholder"
+                    required
+                >
+
+                <span
+                    class="show-password"
+                    onclick="togglePassword('password', this)"
+                    data-i18n="show_password"
+                >Show</span>
+
+            </div>
+
+            <div class="form-text" data-i18n="password_help">
+                Minimum 8 characters with at least one letter,
+                one number and one special character.
+            </div>
+
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="form-group">
+
+            <label data-i18n="confirm_password_label">Confirm Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    data-i18n-placeholder="confirm_password_placeholder"
+                    required
+                >
+
+                <span
+                    class="show-password"
+                    onclick="togglePassword('confirm_password', this)"
+                    data-i18n="show_password"
+                >Show</span>
+
+            </div>
+
+        </div>
+
+        <!-- CAPTCHA -->
+        <div class="form-group">
+
+            <label data-i18n="captcha_label">CAPTCHA</label>
+
+            <div class="captcha-box">
+
+                <div class="captcha">
+                    {{ captcha }}
+                </div>
+
+                <a href="/refresh-captcha" class="refresh" title="Refresh CAPTCHA">
+                    ↻
+                </a>
+
+            </div>
+
+            <input
+                type="text"
+                id="captcha"
+                name="captcha"
+                placeholder="Enter CAPTCHA"
+                data-i18n-placeholder="captcha_placeholder"
+                maxlength="5"
+                required
+            >
+
+            <input
+                type="hidden"
+                id="captcha_answer"
+                name="captcha_answer"
+                value="{{ captcha }}"
+            >
+
+        </div>
+
+        <!-- REGISTER BUTTON -->
+        <button type="submit" data-i18n="register_button">
+            Register
+        </button>
+
+        <!-- LOGIN -->
+        <p class="login">
+
+            <span data-i18n="already_account">
+                Already have an account?
+            </span>
+
+            <a href="/login" data-i18n="login_link">
+                Login
+            </a>
+
+        </p>
+
+    </form>
+
+</div>
+
+<script>
+function togglePassword(inputId, button) {
+
+    const passwordInput = document.getElementById(inputId);
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        button.textContent = "Hide";
+    } else {
+        passwordInput.type = "password";
+        button.textContent = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

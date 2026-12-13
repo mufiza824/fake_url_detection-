@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FakeURL Detector</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/static/style/home.css">
+    <!-- External JavaScript -->
+    <script src="/static/js/home.js" defer></script>
+    <script src="/static/js/gtranslate.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">🔗</div>
+
+            <div class="logo-content">
+                <h2>FakeURL <span>Detector</span></h2>
+                <p>Check • Stay Safe • Browse Confidently</p>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#how">How It Works</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+
+            <!-- Automatic Language Translator -->
+            <div class="gtranslate_wrapper"></div>
+
+            {% if logged_in %}
+                <a href="/dashboard">Dashboard</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-left">
+
+            <div class="badge">
+                🛡️ Stay Away from Phishing &amp; Scams
+            </div>
+
+            <h1 class="hero-title">
+                Detect <span class="blue">Fake URLs</span>
+                <br>
+                Before You Click
+            </h1>
+
+            <p class="hero-description">
+                Want to know if a website is safe?<br>
+                Sign in to check URLs and protect yourself from online threats.
+            </p>
+
+            <!-- URL SCANNER -->
+            <div class="scanner" id="scanner">
+
+                <div class="link-icon">🔗</div>
+
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="Enter a URL (e.g. https://example.com)"
+                    autocomplete="url"
+                    readonly
+                >
+
+                <button class="check-btn" type="button">
+                    🔍 &nbsp; Check URL
+                </button>
+
+            </div>
+
+            <div class="hero-info">
+                🛡️ 100% Free
+                <span class="dot">•</span>
+                Fast
+                <span class="dot">•</span>
+                Easy to Use
+            </div>
+
+            <!-- URL CHECK RESULT -->
+            <div id="result"></div>
+
+        </div>
+
+
+        <!-- RIGHT ILLUSTRATION -->
+        <div class="hero-right">
+
+            <div class="illustration-bg"></div>
+
+            <div class="browser">
+
+                <div class="browser-top">
+                    <div class="browser-dot"></div>
+                    <div class="browser-dot green"></div>
+                    <div class="browser-dot blue"></div>
+                </div>
+
+                <div class="address-bar">
+                    🔒 &nbsp; https://example.com
+                </div>
+
+                <div class="fake-page"></div>
+
+                <div class="fake-alert">
+                    <div class="alert-circle">!</div>
+                    Fake URL Detected
+                </div>
+
+                <div class="magnifier"></div>
+
+                <div class="warning">!</div>
+
+                <div class="big-shield">◇</div>
+
+            </div>
+
+            <div class="check-box">
+
+                <div class="check-item">
+                    <span class="check-mark">✓</span>
+                    Check for phishing
+                </div>
+
+                <div class="check-item">
+                    <span class="check-mark">✓</span>
+                    Detect suspicious patterns
+                </div>
+
+                <div class="check-item">
+                    <span class="check-mark">✓</span>
+                    Analyze domain details
+                </div>
+
+                <div class="check-item">
+                    <span class="check-mark">✓</span>
+                    Keep you safe
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+
+        <div class="feature">
+            <div class="feature-icon">🛡️</div>
+            <h3>Phishing Detection</h3>
+            <p>
+                Finds known phishing domains and suspicious patterns.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔗</div>
+            <h3>Domain Analysis</h3>
+            <p>
+                Checks domain age, registration and other risk factors.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🐞</div>
+            <h3>Malware Check</h3>
+            <p>
+                Detects links that may lead to malicious content.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant Results</h3>
+            <p>Get a clear verdict in seconds.</p>
+        </div>
+
+    </section>
+
+
+    <section class="login">
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="how">
+
+        <div class="how-badge">How It Works</div>
+
+        <h2>Just 3 Simple Steps</h2>
+
+        <p class="how-subtitle">
+            Check any URL in seconds and know if it's safe or fake.
+        </p>
+
+        <div class="steps">
+
+            <!-- STEP 1 -->
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <div>
+                    <h3>Login to Your Account</h3>
+                    <p>
+                        Create an account or log in to access
+                        your personal dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <div>
+                    <h3>Enter Website URL</h3>
+                    <p>
+                        Paste the website URL you want to check
+                        into the dashboard scanner.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <div>
+                    <h3>Get Security Results</h3>
+                    <p>
+                        View whether the URL is Safe, Suspicious,
+                        or Fake with its risk score and reasons.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section
+        id="about"
+        style="padding:50px 8%; text-align:center; background:#f8fbff;"
+    >
+
+        <h2 style="color:#172642; font-size:28px; margin-bottom:12px;">
+            About Us
+        </h2>
+
+        <p style="max-width:760px; margin:auto; color:#617087; font-size:14px; line-height:1.7;">
+            FakeURL Detector is a web-based security application that helps
+            users identify potentially fake, suspicious, and phishing URLs
+            before clicking them. It analyzes website links to detect possible
+            online threats and provides results such as Safe, Suspicious, Fake,
+            and Invalid along with a risk score. Users can easily check website
+            URLs and view their recent activity to stay informed about potential
+            online threats. Our aim is to promote safer browsing habits and
+            protect users from online fraud.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p class="contact-subtitle">
+            Have any questions? Feel free to contact us.
+        </p>
+
+        <div class="contact-details">
+
+            <p>👤 <strong>Name:</strong> {{ contact.owner_name }}</p>
+
+            <p>📧 <strong>Email:</strong> {{ contact.email }}</p>
+
+            <p>📞 <strong>Phone:</strong> +91 {{ contact.phone }}</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>🛡️ &nbsp; Safer Browsing Starts Here</h3>
+
+        <p>Detect fake URLs. Avoid scams. Stay protected.</p>
+
+    </footer>
+
+</body>
+</html>

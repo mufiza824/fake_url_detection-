@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | URL Guard</title>
+
+    <link rel="stylesheet" href="/static/style/manage_users.css">
+    <link rel="stylesheet" href="/static/style/admin_profile.css">
+        <link rel="stylesheet" href="/static/style/admin_theme.css">
+    <script src="/static/js/manage_users.js" defer></script>
+        <script src="/static/js/admin_theme.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+   
+    {% include "admin_sidebar.html" %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <h2>User Management</h2>
+                <p>Manage and monitor registered users on URL Guard</p>
+            </div>
+
+            
+                                {% include "admin_profile.html" %}
+
+        </header>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-card">
+            <div>
+                <h1>Manage Registered Users 👥</h1>
+                <p>View and manage all registered users of your URL Guard platform.</p>
+            </div>
+
+            <span class="welcome-icon">👥</span>
+        </section>
+
+        <!-- USER STATISTICS -->
+        <section class="stats-grid user-stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon users-icon">👥</div>
+                <p>Total Users</p>
+                <h2 id="totalUsers">0</h2>
+                <small>Registered user accounts</small>
+            </div>
+
+        </section>
+
+        <!-- USERS TABLE -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Registered Users</h2>
+                    <p>View and search user account information</p>
+                </div>
+            </div>
+
+            
+<!-- SEARCH -->
+<div class="search-area">
+
+    <div class="search-box">
+        <span class="search-icon">⌕</span>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by username, email or mobile..."
+        >
+    </div>
+
+    <button type="button" id="searchButton">Search</button>
+
+</div>
+
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable">
+                        <tr>
+                            <td colspan="5">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <p id="tableInfo">Loading user records...</p>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 FakeURL Detector. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+<script src="/static/js/admin_profile.js"></script>
+<script src="/static/js/gtranslate.js"></script>
+</body>
+</html>

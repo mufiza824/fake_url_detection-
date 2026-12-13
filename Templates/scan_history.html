@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan History | URL Guard</title>
+
+    <link rel="stylesheet" href="/static/style/scan_history.css">
+    <link rel="stylesheet" href="/static/style/admin_profile.css">
+        <link rel="stylesheet" href="/static/style/admin_theme.css">
+    <script src="/static/js/scan_history.js" defer></script>
+        <script src="/static/js/admin_theme.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+<!-- SIDEBAR -->
+{% include "admin_sidebar.html" %}
+
+<!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <h1 class="page-title">Scan History</h1>
+
+                          {% include "admin_profile.html" %}
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-card">
+
+            <h2>URL Scan History</h2>
+
+            <p>
+                Monitor and review all URL scans performed by registered users.
+                View scan results, risk scores and detection reasons in one place.
+            </p>
+
+        </section>
+
+
+        <!-- TOTAL SCANS CARD -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Total URL Scans</h3>
+
+                <div class="stat-number" id="totalScans">
+                    0
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCAN HISTORY TABLE -->
+
+        <section class="content-card">
+
+            <div class="section-heading">
+
+                <h3>All Scan Records</h3>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-area">
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by User ID, URL, Domain, Status or Reason..."
+                    >
+
+                </div>
+
+                <button
+                    type="button"
+                    class="search-button"
+                    id="searchButton"
+                >
+                    Search
+                </button>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>SCAN ID</th>
+                            <th>USER ID</th>
+                            <th>URL</th>
+                            <th>DOMAIN</th>
+                            <th>STATUS</th>
+                            <th>RISK SCORE</th>
+                            <th>REASON</th>
+                            <th>DATE & TIME</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="scansTable">
+
+                        <tr>
+                            <td colspan="8" class="loading-message">
+                                Loading scan history...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- TABLE FOOTER -->
+
+            <div class="table-footer">
+
+                <p class="table-info" id="tableInfo">
+                    Loading records...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+            © 2026 URL Guard. All Rights Reserved.
+        </footer>
+
+
+    </main>
+
+</div>
+<script src="/static/js/admin_profile.js"></script>
+<script src="/static/js/gtranslate.js"></script>
+</body>
+</html>

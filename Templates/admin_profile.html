@@ -1,0 +1,182 @@
+
+<!-- ADMIN PROFILE BUTTON -->
+<button type="button" class="admin-profile" id="profileBtn">
+    <div class="profile-icon" id="profileInitial">A</div>
+
+    <div class="profile-info">
+        <strong id="profileName">Administrator</strong>
+        <small>Admin</small>
+    </div>
+</button>
+
+<!-- ADMIN PROFILE POPUP -->
+<div class="profile-overlay" id="profileOverlay">
+
+    <div class="profile-popup">
+
+        <button type="button" class="profile-close" id="closeProfile">
+            &times;
+        </button>
+
+        <div class="popup-profile-icon" id="popupInitial">A</div>
+
+        <h2 id="profileHeading">Admin Profile</h2>
+        <p class="popup-subtitle" id="profileSubtitle">
+            Your account information
+        </p>
+
+        <!-- PROFILE DETAILS -->
+        <div class="profile-details" id="profileDetails">
+
+            <div class="profile-field">
+                <label>Username</label>
+                <p id="popupUsername">Loading...</p>
+            </div>
+
+            <div class="profile-field">
+                <label>Mobile Number</label>
+                <p id="popupMobile">Loading...</p>
+            </div>
+
+            <div class="profile-field">
+                <label>Email Address</label>
+                <p id="popupEmail">Loading...</p>
+            </div>
+
+        </div>
+
+        <!-- EDIT PROFILE FORM -->
+        <form id="editProfileForm" style="display: none;">
+
+            <div class="profile-details">
+
+                <div class="profile-field">
+                    <label for="editUsername">Username</label>
+                    <input
+                        type="text"
+                        id="editUsername"
+                        required
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="editMobile">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="editMobile"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="editEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="editEmail"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="edit-profile-btn">
+                Save Changes
+            </button>
+
+            <button type="button" class="change-password-btn"
+                    id="cancelEditBtn">
+                Cancel
+            </button>
+
+        </form>
+
+
+<!-- CHANGE PASSWORD FORM -->
+<form id="changePasswordForm" style="display: none;">
+
+    <div class="profile-details">
+
+        <div class="profile-field">
+            <label for="currentPassword">Current Password</label>
+            <input
+                type="password"
+                id="currentPassword"
+                required
+                autocomplete="current-password"
+            >
+
+            <label class="show-password-label">
+                <input type="checkbox"
+                       onchange="togglePassword('currentPassword', this)">
+                Show Password
+            </label>
+        </div>
+
+        <div class="profile-field">
+            <label for="newPassword">New Password</label>
+            <input
+                type="password"
+                id="newPassword"
+                minlength="8"
+                maxlength="64"
+                required
+                autocomplete="new-password"
+            >
+
+            <label class="show-password-label">
+                <input type="checkbox"
+                       onchange="togglePassword('newPassword', this)">
+                Show Password
+            </label>
+        </div>
+
+        <div class="profile-field">
+            <label for="confirmPassword">Confirm New Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                minlength="8"
+                maxlength="64"
+                required
+                autocomplete="new-password"
+            >
+
+            <label class="show-password-label">
+                <input type="checkbox"
+                       onchange="togglePassword('confirmPassword', this)">
+                Show Password
+            </label>
+        </div>
+
+    </div>
+
+    <button type="submit" class="edit-profile-btn">
+        Update Password
+    </button>
+
+    <button type="button" class="change-password-btn"
+            id="cancelPasswordBtn">
+        Cancel
+    </button>
+
+</form>
+
+        <!-- PROFILE ACTION BUTTONS -->
+        <div id="profileActions">
+
+            <button type="button" class="edit-profile-btn"
+                    id="editProfileBtn">
+                Edit Profile
+            </button>
+
+            <button type="button" class="change-password-btn"
+                    id="changePasswordBtn">
+                Change Password
+            </button>
+
+        </div>
+
+    </div>
+</div>

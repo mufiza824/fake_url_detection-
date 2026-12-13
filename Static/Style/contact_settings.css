@@ -1,0 +1,112 @@
+
+@import url("/static/style/scan_history.css");
+
+/* CONTACT SETTINGS CARD */
+
+.content-card {
+    max-width: 750px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #172642;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FORM GROUP */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+/* LABEL */
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172642;
+    margin-bottom: 8px;
+}
+
+/* INPUT */
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #315ff4;
+    box-shadow: 0 0 0 3px rgba(49, 95, 244, 0.10);
+}
+
+/* SAVE BUTTON */
+
+form button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #1d4ed8;
+}
+
+/* FOOTER */
+
+.main-content footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .content-card {
+        width: 100%;
+        padding: 18px;
+    }
+
+    form button {
+        width: 100%;
+    }
+}
+.main-content > footer {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 65px;
+    padding: 20px;
+    color: #64748b;
+    font-size: 11px;
+}

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | URL Guard</title>
+
+    <link rel="stylesheet" href="/static/style/admin_dashboard.css">
+    <link rel="stylesheet" href="/static/style/admin_profile.css">
+    <link rel="stylesheet" href="/static/style/admin_theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/static/js/admin_theme.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+    
+    
+    <!-- SIDEBAR -->
+   
+    {% include "admin_sidebar.html" %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        
+<header class="topbar">
+    <div>
+        <h2>Admin Dashboard</h2>
+        <p>Monitor and manage your URL Guard platform</p>
+    </div>
+
+    {% include "admin_profile.html" %}
+</header>
+
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-card">
+            <div>
+                <h1>Welcome Back, {{ admin_username }}! 👋</h1>
+                <p>Here's what's happening with your platform today.</p>
+            </div>
+            <span class="welcome-icon">🛡️</span>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon users-icon">👥</div>
+                <p>Total Users</p>
+                <h2 id="totalUsers">0</h2>
+                <small>Registered users</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon total-icon">🔗</div>
+                <p>URLs Checked</p>
+                <h2 id="totalUrls">0</h2>
+                <small>Total scanned URLs</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon safe-icon">✓</div>
+                <p>Safe URLs</p>
+                <h2 id="safeUrls">0</h2>
+                <small>Secure websites</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon suspicious-icon">⚠</div>
+                <p>Suspicious URLs</p>
+                <h2 id="suspiciousUrls">0</h2>
+                <small>Need attention</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon fake-icon">✕</div>
+                <p>Fake URLs</p>
+                <h2 id="fakeUrls">0</h2>
+                <small>Potential threats</small>
+            </div>
+
+        </section>
+
+
+        <!-- USERS TABLE -->
+        <section class="content-card" id="users">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Registered Users</h2>
+                    <p>Latest users registered on the platform</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable">
+                        <tr>
+                            <td colspan="5">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <footer>
+                        © 2026 FakeURL Detector. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/js/admin_dashboard.js"></script>
+<script src="/static/js/admin_profile.js"></script>
+<script src="/static/js/gtranslate.js"></script>
+<script src="/static/js/admin_notifications.js"></script>
+
+</body>
+</html>

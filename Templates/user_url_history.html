@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My URL History | FakeURL Detector</title>
+
+    <link rel="stylesheet" href="/static/style/dashboard.css?v=3">
+    <link rel="stylesheet" href="/static/style/user_url_history.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/static/js/user_url_history.js" defer></script>
+    <script src="/static/js/gtranslate.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+
+            <div class="logo-content">
+                <h2>FakeURL <span>Detector</span></h2>
+                <p>Check • Stay Safe • Browse Confidently</p>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/dashboard#activity">Recent Activity</a>
+            <a href="#" id="openProfile">My Profile</a>
+            <a href="/">Home</a>
+        </nav>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+
+    </header>
+
+
+    <!-- PAGE HEADING -->
+    <section class="history-welcome">
+
+        <span class="welcome-badge">🛡️ YOUR ACTIVITY</span>
+
+        <h1>My URL History</h1>
+
+        <p>
+            View and manage all your previously checked website URLs.
+        </p>
+
+    </section>
+
+
+    <!-- HISTORY SECTION -->
+    <section class="activity-section history-page-section">
+
+        <div class="activity-heading">
+
+            <div>
+                <span class="small-heading">YOUR HISTORY</span>
+                <h2>All URL Checks</h2>
+                <p>Your complete website checking activity.</p>
+            </div>
+
+            <a href="/dashboard" class="view-all">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="history-controls">
+
+            <div class="history-search">
+
+                <span>🔍</span>
+
+                <input
+                    type="text"
+                    id="searchHistory"
+                    placeholder="Search website URL..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="history-filter">
+
+                <select id="filterHistory">
+
+                    <option value="All">All Results</option>
+                    <option value="Safe">Safe</option>
+                    <option value="Suspicious">Suspicious</option>
+                    <option value="Fake">Fake</option>
+                    <option value="Invalid">Invalid</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- HISTORY TABLE -->
+        <div class="activity-table">
+
+            <div class="table-header">
+
+                <span>Website URL</span>
+                <span>Result</span>
+                <span>Risk Score</span>
+                <span>Date & Time</span>
+
+            </div>
+
+
+            <div id="allHistory">
+
+                <div class="empty-state">
+                    <div>🔗</div>
+
+                    <h3>Loading URL History...</h3>
+
+                    <p>Please wait while your records are loading.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+        <div class="history-pagination">
+
+            <p id="historyPageInfo">
+                Showing 0 records
+            </p>
+
+            <div class="pagination-buttons">
+
+                <button
+                    type="button"
+                    id="prevHistory"
+                    disabled
+                >
+                    ← Previous
+                </button>
+
+                <span id="currentHistoryPage">1</span>
+
+                <button
+                    type="button"
+                    id="nextHistory"
+                    disabled
+                >
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+        <div class="footer-brand">
+            <h3>🛡️ FakeURL Detector</h3>
+            <p>Detect fake URLs. Avoid scams. Stay protected.</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 FakeURL Detector. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

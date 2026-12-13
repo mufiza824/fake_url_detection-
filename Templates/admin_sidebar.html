@@ -1,0 +1,56 @@
+
+<aside class="sidebar">
+    <div class="brand">
+        <span>🛡️</span>
+        <h2>Fake URL Detector</h2>
+    </div>
+
+    <p class="menu-heading">ADMIN PANEL</p>
+
+<nav class="sidebar-nav">
+
+    <a href="/admin/dashboard"
+       class="{% if active_page == 'dashboard' %}active{% endif %}">
+        <span>▦</span> Admin Dashboard
+    </a>
+
+    <a href="/admin/manage-users"
+       class="{% if active_page == 'manage_users' %}active{% endif %}">
+        <span>♙</span> Manage Users
+    </a>
+
+    <a href="/admin/scan-history"
+       class="{% if active_page == 'scan_history' %}active{% endif %}">
+        <span>◷</span> Scan History
+    </a>
+
+    <a href="/admin/notifications"
+       class="{% if active_page == 'notifications' %}active{% endif %}">
+        <span>🔔</span> Notifications
+    </a>
+
+    <a href="/admin/manage-feedback"
+       class="{% if active_page == 'manage_feedback' %}active{% endif %}">
+        <span>✉</span> Manage Feedback
+    </a>
+
+    <a href="/admin/contact-settings"
+       class="{% if active_page == 'contact_settings' %}active{% endif %}">
+        <span>📞</span> Contact Settings
+    </a>
+
+    <a href="/admin/password-history"
+       class="{% if active_page == 'password_history' %}active{% endif %}">
+        <span>🕘</span> Password History
+    </a>
+
+    <a href="/admin/settings"
+       class="{% if active_page == 'settings' %}active{% endif %}">
+        <span>⚙</span> Settings
+    </a>
+
+</nav>
+    <div class="sidebar-bottom">
+        <a href="/admin/logout">↪ Logout</a>
+    </div>
+</aside>

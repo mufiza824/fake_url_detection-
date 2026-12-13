@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | Fake URL Detector</title>
+
+    <link rel="stylesheet" href="/static/style/admin_dashboard.css">
+    <link rel="stylesheet" href="/static/style/admin_notifications.css">
+    <link rel="stylesheet" href="/static/style/admin_profile.css">
+    <link rel="stylesheet" href="/static/style/admin_theme.css">
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    {% include "admin_sidebar.html" %}
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Notifications</h2>
+                <p>Stay updated with your platform activities.</p>
+            </div>
+
+            {% include "admin_profile.html" %}
+        </header>
+
+        <section class="notification-page">
+
+            <div class="notification-heading">
+                <div>
+                    <h1>All Notifications 🔔</h1>
+                    <p>Manage all your admin notifications here.</p>
+                </div>
+
+                <button id="markAllRead" class="mark-read-btn">
+                    Mark All as Read
+                </button>
+            </div>
+
+            <div class="notification-stats">
+
+                <div class="notification-stat">
+                    <h3 id="totalNotifications">0</h3>
+                    <p>Total Notifications</p>
+                </div>
+
+                <div class="notification-stat">
+                    <h3 id="unreadNotifications">0</h3>
+                    <p>Unread Notifications</p>
+                </div>
+
+                <div class="notification-stat">
+                    <h3 id="readNotifications">0</h3>
+                    <p>Read Notifications</p>
+                </div>
+
+            </div>
+
+            <div class="notification-list-card">
+
+                <div class="notification-list-header">
+                    <h2>Recent Notifications</h2>
+                </div>
+
+                <div id="notificationList">
+
+                    <div class="empty-notification">
+                        <span>🔔</span>
+                        <h3>No Notifications Yet</h3>
+                        <p>Your notifications will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 FakeURL Detector. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/js/admin_profile.js"></script>
+<script src="/static/js/admin_theme.js"></script>
+<script src="/static/js/admin_notifications.js"></script>
+
+</body>
+</html>

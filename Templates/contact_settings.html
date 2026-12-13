@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Settings | Fake URL Detection</title>
+
+    <link rel="stylesheet" href="/static/style/contact_settings.css">
+    <link rel="stylesheet" href="/static/style/admin_profile.css">
+    <link rel="stylesheet" href="/static/style/admin_theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/static/js/contact_settings.js" defer></script>
+        <script src="/static/js/admin_theme.js" defer></script>
+
+        
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    {% include "admin_sidebar.html" %}
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <h2>Contact Settings</h2>
+                <p>Manage landing page contact information</p>
+            </div>
+                    {% include "admin_profile.html" %}
+
+        </header>
+
+        <!-- CONTACT SETTINGS -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Owner Contact Details</h2>
+                    <p>Update the contact information displayed on the landing page.</p>
+                </div>
+            </div>
+
+            <form action="/admin/contact-settings/update" method="POST">
+
+                <div class="form-group">
+                    <label>Owner Name</label>
+                    <input
+                        type="text"
+                        name="owner_name"
+                        value="{{ contact.owner_name if contact else '' }}"
+                        placeholder="Enter owner name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ contact.email if contact else '' }}"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input
+                        type="text"
+                        name="phone"
+                        value="{{ contact.phone if contact else '' }}"
+                        placeholder="Enter 10 digit phone number"
+                        maxlength="10"
+                        minlength="10"
+                        pattern="[0-9]{10}"
+                        inputmode="numeric"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Save Changes</button>
+
+            </form>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 FakeURL Detector. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+<script src="/static/js/admin_profile.js"></script>
+<script src="/static/js/gtranslate.js"></script>
+</body>
+</html>

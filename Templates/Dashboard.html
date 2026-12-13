@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Dashboard | FakeURL Detector</title>
+
+    <link rel="stylesheet" href="/static/style/dashboard.css?v=3">
+    <link rel="stylesheet" href="/static/style/user_profile.css">
+    <script src="/static/js/dashboard.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/static/js/gtranslate.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+            <div class="logo-content">
+                <h2>FakeURL <span>Detector</span></h2>
+                <p>Check • Stay Safe • Browse Confidently</p>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+    <a href="/dashboard" class="active" data-i18n="nav_dashboard">Dashboard</a>
+    <a href="#activity" data-i18n="nav_recent_activity">Recent Activity</a>
+    <a href="#" id="openProfile" data-i18n="nav_my_profile">My Profile</a>
+    <a href="/" data-i18n="home">Home</a>
+</nav>
+
+<a href="/logout" class="logout-btn" data-i18n="nav_logout">Logout</a>
+    </header>
+
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+    <div>
+        <span class="welcome-badge" data-i18n="welcome_badge">
+            🛡️ Your Personal Security Space
+        </span>
+
+        <h1>
+            <span data-i18n="welcome_prefix">Welcome Back, </span><span id="username">{{ username }}</span><span data-i18n="welcome_suffix">!</span>
+        </h1>
+
+        <p data-i18n="welcome_description">
+            Stay protected online. Check suspicious URLs
+            and keep track of your browsing safety.
+        </p>
+    </div>
+
+    <div class="welcome-icon">🔐</div>
+</section>
+
+    <!-- URL CHECK SECTION -->
+    <section class="url-check-section" id="url-check">
+
+        <div class="section-heading">
+            <div>
+                <span class="small-heading" data-i18n="online_protection">ONLINE PROTECTION</span>
+<h2 data-i18n="check_website_url">Check Website URL</h2>
+<p data-i18n="check_url_description">Enter a website link to check whether it is Safe, Suspicious or Fake.</p>
+            </div>
+        </div>
+
+        <div class="url-check-box">
+
+            <div class="url-input-group">
+                <span class="url-input-icon">🔗</span>
+
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com"
+                    autocomplete="url"
+                >
+
+                <button type="button" id="checkUrlBtn" onclick="checkURL()" data-i18n="check_url_button">
+                Check URL →
+</button>
+          </div>
+
+            <p class="url-help">
+    <span>🔒</span>
+    <span data-i18n="url_help">
+        Check a link before visiting or sharing personal information.
+    </span>
+</p>
+            <div id="result" class="url-result" style="display:none;"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY OVERVIEW -->
+    <section class="overview-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="small-heading" data-i18n="your_activity">YOUR ACTIVITY</span>
+<h2 data-i18n="security_overview">Security Overview</h2>
+<p data-i18n="security_overview_description">Here is your URL checking activity.</p>
+            </div>
+        </div>
+
+        <div class="stats-container">
+
+            <div class="stat-card total-card">
+                <div class="stat-icon">🔗</div>
+                <h3 id="totalScans">0</h3>
+<p data-i18n="total_urls">Total URLs Checked</p>            </div>
+
+            <div class="stat-card safe-card">
+                <div class="stat-icon">🛡️</div>
+                <h3 id="safeScans">0</h3>
+<p data-i18n="safe_urls">Safe URLs</p>            </div>
+
+            <div class="stat-card suspicious-card">
+                <div class="stat-icon">⚠️</div>
+                <h3 id="suspiciousScans">0</h3>
+<p data-i18n="suspicious_urls">Suspicious URLs</p>            </div>
+
+            <div class="stat-card fake-card">
+                <div class="stat-icon">🚨</div>
+                <h3 id="fakeScans">0</h3>
+<p data-i18n="fake_urls">Fake URLs</p>            </div>
+
+        </div>
+    </section>
+
+
+    <!-- RECENT ACTIVITY -->
+    <section class="activity-section" id="activity">
+
+        <div class="activity-heading">
+            <div>
+                <span class="small-heading" data-i18n="your_history">YOUR HISTORY</span>
+<h2 data-i18n="recent_url_checks">Recent URL Checks</h2>
+<p data-i18n="recent_url_description">Your recently checked website links.</p>
+            </div>
+
+<a href="/all-history" class="view-all" data-i18n="view_all">View All →</a>            </div>
+
+        <div class="activity-table">
+
+            <div class="table-header">
+    <span data-i18n="website_url">Website URL</span>
+    <span data-i18n="result">Result</span>
+    <span data-i18n="risk_score">Risk Score</span>
+    <span data-i18n="date_time">Date & Time</span>
+</div>
+            <div id="recentActivity">
+<div class="empty-state">
+    <div>🔗</div>
+    <h3 data-i18n="no_url_checks">No URL Checks Yet</h3>
+    <p data-i18n="no_url_checks_description">
+        Your checked URLs will appear here.
+        Start by checking your first website.
+    </p>
+</div>            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SECURITY TIPS -->
+    <section class="tips-section">
+
+        <div class="tips-heading">
+            <span class="small-heading" data-i18n="stay_protected">STAY PROTECTED</span>
+<h2 data-i18n="smart_security_tips">Smart Security Tips</h2>
+<p data-i18n="security_tips_description">Simple habits for safer browsing.</p>
+        </div>
+
+        <div class="tips-container">
+
+            <div class="tip-card">
+                <div class="tip-icon">🔒</div>
+                <h3 data-i18n="tip_check_links">Check Website Links</h3>
+<p data-i18n="tip_check_links_desc">
+    Always verify a website URL before entering personal information.
+</p>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">📩</div>
+<h3 data-i18n="tip_unknown_links">Avoid Unknown Links</h3>
+<p data-i18n="tip_unknown_links_desc">
+    Do not blindly click links received through unknown messages or emails.
+</p>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">🔑</div>
+                <h3 data-i18n="tip_password">Protect Your Password</h3>
+<p data-i18n="tip_password_desc">
+    Never share your passwords or sensitive information with unknown websites.
+</p>
+            </div>
+
+        </div>
+    </section>
+
+   {% include "user_profile.html" %} 
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+
+    <!-- LEFT SECTION -->
+    <div class="footer-brand">
+        <h3>🛡️ FakeURL Detector</h3>
+        <p>Detect fake URLs. Avoid scams. Stay protected.</p>
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="footer-feedback">
+        <h4 data-i18n="share_feedback">Share Your Feedback</h4>
+<p data-i18n="feedback_description">Help us improve your experience.</p>
+
+       <button type="button" id="feedbackOpenBtn">
+    <i class="fas fa-comment-dots"></i>
+    <span data-i18n="give_feedback">Give Feedback</span>
+</button>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+        <p>© 2026 FakeURL Detector. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<!-- FEEDBACK POPUP -->
+<div class="feedback-modal" id="feedbackModal">
+
+    <div class="feedback-modal-content">
+
+        <button type="button" id="feedbackCloseBtn" class="feedback-close">
+            &times;
+        </button>
+
+        <h2 data-i18n="share_feedback">Share Your Feedback</h2>
+<p data-i18n="feedback_popup_description">
+    We value your feedback. Help us improve FakeURL Detector.
+</p>
+        <form id="feedbackForm">
+
+<label data-i18n="rate_experience">Rate Your Experience</label>
+            <div class="feedback-stars" id="feedbackStars">
+                <span data-rating="1">★</span>
+                <span data-rating="2">★</span>
+                <span data-rating="3">★</span>
+                <span data-rating="4">★</span>
+                <span data-rating="5">★</span>
+            </div>
+
+            <input type="hidden" id="feedbackRating" value="0">
+
+<label for="feedbackMessage" data-i18n="your_feedback">Your Feedback</label>
+            <textarea
+                id="feedbackMessage"
+                placeholder="Write your feedback here..."
+                rows="4"
+                required
+            ></textarea>
+
+            <div class="feedback-actions">
+                <button type="button" id="feedbackCancelBtn" data-i18n="cancel">
+    Cancel
+</button>
+
+                <button type="submit" id="feedbackSubmitBtn" data-i18n="submit_feedback">
+    Submit Feedback
+</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<script src="/static/js/user_profile.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Settings | Fake URL Detector</title>
+
+    <link rel="stylesheet" href="/static/style/admin_settings.css">
+    <link rel="stylesheet" href="/static/style/admin_profile.css">
+    <link rel="stylesheet" href="/static/style/admin_theme.css">
+        <script src="/static/js/admin_theme.js" defer></script>
+    <script src="/static/js/admin_settings.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    {% include "admin_sidebar.html" %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <h1 class="page-title">Settings</h1>
+
+            {% include "admin_profile.html" %}
+
+        </header>
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-card">
+
+            <h2>Admin Settings</h2>
+
+            <p>
+                Manage your dashboard appearance, language preferences
+                and notification settings from one place.
+            </p>
+
+        </section>
+
+        <!-- APPEARANCE SETTINGS -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h3>Appearance Settings</h3>
+            </div>
+
+            <div class="setting-item">
+
+                <div class="setting-info">
+                    <h4>Dashboard Theme</h4>
+                    <p>Choose your preferred dashboard appearance.</p>
+                </div>
+
+                <select id="theme">
+                    <option value="Light"
+                        {% if settings.theme == 'Light' %}selected{% endif %}>
+                        Light
+                    </option>
+
+                    <option value="Dark"
+                        {% if settings.theme == 'Dark' %}selected{% endif %}>
+                        Dark
+                    </option>
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- LANGUAGE SETTINGS -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h3>Language Settings</h3>
+            </div>
+
+            <div class="setting-item">
+
+                <div class="setting-info">
+                    <h4>Dashboard Language</h4>
+                    <p>Select your preferred dashboard language.</p>
+                </div>
+
+                <select id="language">
+                    <option value="English"
+                        {% if settings.language == 'English' %}selected{% endif %}>
+                        English
+                    </option>
+
+                    <option value="Hindi"
+                        {% if settings.language == 'Hindi' %}selected{% endif %}>
+                        Hindi
+                    </option>
+
+                    <option value="Gujarati"
+                        {% if settings.language == 'Gujarati' %}selected{% endif %}>
+                        Gujarati
+                    </option>
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATION SETTINGS -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h3>Notification Settings</h3>
+            </div>
+
+
+            
+
+            <div class="setting-item">
+
+                <div class="setting-info">
+                    <h4>Feedback Notifications</h4>
+                    <p>Get notified when users submit feedback.</p>
+                </div>
+
+                <input type="checkbox" id="feedbackNotifications"
+                    {% if settings.feedback_notifications %}checked{% endif %}>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div class="setting-info">
+                    <h4>New User Notifications</h4>
+                    <p>Get notified when a new user registers.</p>
+                </div>
+
+                <input type="checkbox" id="userNotifications"
+                    {% if settings.user_notifications %}checked{% endif %}>
+
+            </div>
+
+        </section>
+
+        <!-- SAVE BUTTON -->
+        <div class="save-settings-area">
+
+            <button type="button" id="saveSettings">
+                Save Settings
+            </button>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            © 2026 Fake URL Detector. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/js/admin_profile.js"></script>
+<script src="/static/js/gtranslate.js"></script>
+
+</body>
+</html>

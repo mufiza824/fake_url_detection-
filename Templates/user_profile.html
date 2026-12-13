@@ -1,0 +1,179 @@
+
+<!-- USER PROFILE POPUP -->
+<div class="user-profile-overlay" id="userProfileOverlay">
+
+    <div class="user-profile-popup">
+
+        <button type="button" class="user-profile-close" id="closeUserProfile">&times;</button>
+
+        <!-- PROFILE HEADER -->
+        <div class="user-profile-avatar" id="userProfileInitial">U</div>
+
+        <h2 id="userProfileName">My Profile</h2>
+        <p class="user-profile-subtitle">Manage your personal account details</p>
+
+        <!-- PROFILE DETAILS -->
+        <div id="userProfileDetails">
+
+            <h3>Personal Information</h3>
+
+            <div class="user-profile-detail">
+                <span>Username</span>
+                <strong id="popupUserUsername">Loading...</strong>
+            </div>
+
+            <div class="user-profile-detail">
+                <span>Mobile Number</span>
+                <strong id="popupUserMobile">Loading...</strong>
+            </div>
+
+            <div class="user-profile-detail">
+                <span>Email Address</span>
+                <strong id="popupUserEmail">Loading...</strong>
+            </div>
+
+            <div class="user-profile-actions">
+                <button type="button" id="editUserProfileBtn">Edit Profile</button>
+                <button type="button" id="openUserPasswordBtn">Change Password</button>
+            </div>
+
+        </div>
+
+        <!-- EDIT PROFILE FORM -->
+        <form id="editUserProfileForm" class="user-profile-form" hidden>
+
+            <h3>Edit Profile</h3>
+
+            <label for="editUserUsername">Username</label>
+            <input type="text" id="editUserUsername" required>
+
+            <label for="editUserEmail">Email Address</label>
+            <input type="email" id="editUserEmail" required>
+
+            <label for="editUserMobile">Mobile Number</label>
+            <input
+                type="tel"
+                id="editUserMobile"
+                maxlength="10"
+                minlength="10"
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                required
+            >
+
+            <p class="user-profile-message" id="editUserMessage"></p>
+
+            <div class="user-profile-actions">
+                <button type="submit" id="saveUserProfileBtn">Save Changes</button>
+                <button type="button" class="secondary-btn" id="cancelUserEditBtn">Cancel</button>
+            </div>
+
+        </form>
+
+        <!-- CHANGE PASSWORD FORM -->
+        <form id="userChangePasswordForm" class="user-profile-form" hidden>
+
+            <h3>Change Password</h3>
+
+            <label for="userCurrentPassword">Current Password</label>
+            <input
+                type="password"
+                id="userCurrentPassword"
+                placeholder="Enter current password"
+                autocomplete="current-password"
+                required
+            >
+
+            <label for="userNewPassword">New Password</label>
+            <input
+                type="password"
+                id="userNewPassword"
+                placeholder="Enter new password"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="userConfirmPassword">Confirm New Password</label>
+            <input
+                type="password"
+                id="userConfirmPassword"
+                placeholder="Confirm new password"
+                autocomplete="new-password"
+                required
+            >
+
+            <label class="user-show-password">
+                <input type="checkbox" id="userShowPassword">
+                Show Password
+            </label>
+
+            <p class="user-profile-message" id="userPasswordMessage"></p>
+
+            <div class="user-profile-actions">
+                <button type="submit" id="saveUserPasswordBtn">Update Password</button>
+                <button type="button" class="secondary-btn" id="cancelUserPasswordBtn">Cancel</button>
+            </div>
+
+            <button type="button" class="user-forgot-password" id="userForgotPasswordBtn">
+                Forgot Password?
+            </button>
+
+        </form>
+
+        <!-- FORGOT PASSWORD SECTION -->
+        
+<div id="userForgotPasswordSection" class="user-profile-form" hidden>
+
+    <h3>Forgot Password</h3>
+
+    <!-- EMAIL -->
+    <label for="forgotUserEmail">Registered Email Address</label>
+    <input type="email" id="forgotUserEmail"
+           placeholder="Enter your registered email" required>
+
+    <button type="button" id="sendUserOTPBtn">
+        Send OTP
+    </button>
+
+    <!-- OTP -->
+    <div id="userOTPSection" hidden>
+        <label for="forgotUserOTP">Enter 6-Digit OTP</label>
+        <input type="text" id="forgotUserOTP"
+               maxlength="6" inputmode="numeric"
+               placeholder="Enter OTP">
+
+        <button type="button" id="verifyUserOTPBtn">
+            Verify OTP
+        </button>
+    </div>
+
+    <!-- NEW PASSWORD -->
+    <form id="resetUserPasswordForm" hidden>
+
+        <label for="forgotNewPassword">New Password</label>
+        <input type="password" id="forgotNewPassword"
+               minlength="8" required>
+
+        <label for="forgotConfirmPassword">Confirm New Password</label>
+        <input type="password" id="forgotConfirmPassword"
+               minlength="8" required>
+
+        <button type="submit">
+            Reset Password
+        </button>
+
+    </form>
+
+    <p class="user-profile-message" id="forgotUserMessage"></p>
+
+    <button type="button" class="secondary-btn"
+            id="backToUserPasswordBtn">
+        Back to Change Password
+    </button>
+
+</div>
+
+
+    </div>
+
+</div>
